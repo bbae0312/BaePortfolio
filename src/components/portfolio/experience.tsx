@@ -79,7 +79,7 @@ export function Experience() {
       </div>
 
       <p className="metadata">
-        AI Analyst · Contractor via TCWGlobal
+        Generative AI Analyst · Contractor via TCWGlobal
       </p>
 
       <Accordion type="multiple" className="mt-5 w-full">
