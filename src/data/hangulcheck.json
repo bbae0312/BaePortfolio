@@ -1,0 +1,317 @@
+[
+  {
+    "category": "TIME",
+    "input": "3시 3분에 만나요.",
+    "accepted": [
+      "세 시 삼 분에 만나요."
+    ],
+    "id": "T01",
+    "baseline": "세 시 삼 분에 만나요.",
+    "candidate": "삼 시 삼 분에 만나요.",
+    "status": "regression",
+    "revised": "세 시 삼 분에 만나요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "TIME",
+    "input": "오전 1시 5분에 출발해요.",
+    "accepted": [
+      "오전 한 시 오 분에 출발해요."
+    ],
+    "id": "T02",
+    "baseline": "오전 한 시 오 분에 출발해요.",
+    "candidate": "오전 일 시 오 분에 출발해요.",
+    "status": "regression",
+    "revised": "오전 한 시 오 분에 출발해요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "TIME",
+    "input": "오후 2시 예약입니다.",
+    "accepted": [
+      "오후 두 시 예약입니다."
+    ],
+    "id": "T03",
+    "baseline": "오후 두 시 예약입니다.",
+    "candidate": "오후 두 시 예약입니다.",
+    "status": "passed",
+    "revised": "오후 두 시 예약입니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "TIME",
+    "input": "수업은 4시에 끝나요.",
+    "accepted": [
+      "수업은 네 시에 끝나요."
+    ],
+    "id": "T04",
+    "baseline": "수업은 네 시에 끝나요.",
+    "candidate": "수업은 네 시에 끝나요.",
+    "status": "passed",
+    "revised": "수업은 네 시에 끝나요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "TIME",
+    "input": "저녁 8시 공연입니다.",
+    "accepted": [
+      "저녁 여덟 시 공연입니다."
+    ],
+    "id": "T05",
+    "baseline": "저녁 여덟 시 공연입니다.",
+    "candidate": "저녁 여덟 시 공연입니다.",
+    "status": "passed",
+    "revised": "저녁 여덟 시 공연입니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "TIME",
+    "input": "점심은 12시에 먹어요.",
+    "accepted": [
+      "점심은 열두 시에 먹어요."
+    ],
+    "id": "T06",
+    "baseline": "점심은 열두 시에 먹어요.",
+    "candidate": "점심은 열두 시에 먹어요.",
+    "status": "passed",
+    "revised": "점심은 열두 시에 먹어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "MONTH",
+    "input": "6월에 여행 가요.",
+    "accepted": [
+      "유월에 여행 가요."
+    ],
+    "id": "M01",
+    "baseline": "육월에 여행 가요.",
+    "candidate": "유월에 여행 가요.",
+    "status": "fixed",
+    "revised": "유월에 여행 가요.",
+    "outcome": "fixed"
+  },
+  {
+    "category": "MONTH",
+    "input": "10월이 좋아요.",
+    "accepted": [
+      "시월이 좋아요."
+    ],
+    "id": "M02",
+    "baseline": "십월이 좋아요.",
+    "candidate": "시월이 좋아요.",
+    "status": "fixed",
+    "revised": "시월이 좋아요.",
+    "outcome": "fixed"
+  },
+  {
+    "category": "MONTH",
+    "input": "올해 1월에 시작했어요.",
+    "accepted": [
+      "올해 일월에 시작했어요."
+    ],
+    "id": "M03",
+    "baseline": "올해 일월에 시작했어요.",
+    "candidate": "올해 일월에 시작했어요.",
+    "status": "passed",
+    "revised": "올해 일월에 시작했어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "MONTH",
+    "input": "3월부터 따뜻해요.",
+    "accepted": [
+      "삼월부터 따뜻해요."
+    ],
+    "id": "M04",
+    "baseline": "삼월부터 따뜻해요.",
+    "candidate": "삼월부터 따뜻해요.",
+    "status": "passed",
+    "revised": "삼월부터 따뜻해요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "MONTH",
+    "input": "5월에 이사합니다.",
+    "accepted": [
+      "오월에 이사합니다."
+    ],
+    "id": "M05",
+    "baseline": "오월에 이사합니다.",
+    "candidate": "오월에 이사합니다.",
+    "status": "passed",
+    "revised": "오월에 이사합니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "MONTH",
+    "input": "12월에 다시 봐요.",
+    "accepted": [
+      "십이월에 다시 봐요."
+    ],
+    "id": "M06",
+    "baseline": "십이월에 다시 봐요.",
+    "candidate": "십이월에 다시 봐요.",
+    "status": "passed",
+    "revised": "십이월에 다시 봐요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "사과 1개 주세요.",
+    "accepted": [
+      "사과 한 개 주세요."
+    ],
+    "id": "C01",
+    "baseline": "사과 한 개 주세요.",
+    "candidate": "사과 한 개 주세요.",
+    "status": "passed",
+    "revised": "사과 한 개 주세요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "상자 2개를 열어요.",
+    "accepted": [
+      "상자 두 개를 열어요."
+    ],
+    "id": "C02",
+    "baseline": "상자 두 개를 열어요.",
+    "candidate": "상자 두 개를 열어요.",
+    "status": "passed",
+    "revised": "상자 두 개를 열어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "빵 3개가 남았어요.",
+    "accepted": [
+      "빵 세 개가 남았어요."
+    ],
+    "id": "C03",
+    "baseline": "빵 세 개가 남았어요.",
+    "candidate": "빵 세 개가 남았어요.",
+    "status": "passed",
+    "revised": "빵 세 개가 남았어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "배터리 4개를 넣어요.",
+    "accepted": [
+      "배터리 네 개를 넣어요."
+    ],
+    "id": "C04",
+    "baseline": "배터리 네 개를 넣어요.",
+    "candidate": "배터리 네 개를 넣어요.",
+    "status": "passed",
+    "revised": "배터리 네 개를 넣어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "쿠키 5개를 구웠어요.",
+    "accepted": [
+      "쿠키 다섯 개를 구웠어요."
+    ],
+    "id": "C05",
+    "baseline": "쿠키 다섯 개를 구웠어요.",
+    "candidate": "쿠키 다섯 개를 구웠어요.",
+    "status": "passed",
+    "revised": "쿠키 다섯 개를 구웠어요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "COUNT",
+    "input": "연필 20개를 샀어요.",
+    "accepted": [
+      "연필 스무 개를 샀어요."
+    ],
+    "id": "C06",
+    "baseline": "연필 스물 개를 샀어요.",
+    "candidate": "연필 스물 개를 샀어요.",
+    "status": "persistent",
+    "revised": "연필 스물 개를 샀어요.",
+    "outcome": "persistent"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 007을 확인하세요.",
+    "accepted": [
+      "코드 공공칠을 확인하세요.",
+      "코드 영영칠을 확인하세요."
+    ],
+    "id": "D01",
+    "baseline": "코드 공공칠을 확인하세요.",
+    "candidate": "코드 공공칠을 확인하세요.",
+    "status": "passed",
+    "revised": "코드 공공칠을 확인하세요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 204를 입력하세요.",
+    "accepted": [
+      "코드 이공사를 입력하세요.",
+      "코드 이영사를 입력하세요."
+    ],
+    "id": "D02",
+    "baseline": "코드 이공사를 입력하세요.",
+    "candidate": "코드 이공사를 입력하세요.",
+    "status": "passed",
+    "revised": "코드 이공사를 입력하세요.",
+    "outcome": "passed"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 101입니다.",
+    "accepted": [
+      "코드 일공일입니다.",
+      "코드 일영일입니다."
+    ],
+    "id": "D03",
+    "baseline": "코드 일공일입니다.",
+    "candidate": "코드 일공일입니다.",
+    "status": "passed",
+    "revised": "코드 일공일입니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 845입니다.",
+    "accepted": [
+      "코드 팔사오입니다."
+    ],
+    "id": "D04",
+    "baseline": "코드 팔사오입니다.",
+    "candidate": "코드 팔사오입니다.",
+    "status": "passed",
+    "revised": "코드 팔사오입니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 927입니다.",
+    "accepted": [
+      "코드 구이칠입니다."
+    ],
+    "id": "D05",
+    "baseline": "코드 구이칠입니다.",
+    "candidate": "코드 구이칠입니다.",
+    "status": "passed",
+    "revised": "코드 구이칠입니다.",
+    "outcome": "passed"
+  },
+  {
+    "category": "CODE",
+    "input": "코드 333을 읽어요.",
+    "accepted": [
+      "코드 삼삼삼을 읽어요."
+    ],
+    "id": "D06",
+    "baseline": "코드 삼삼삼을 읽어요.",
+    "candidate": "코드 삼삼삼을 읽어요.",
+    "status": "passed",
+    "revised": "코드 삼삼삼을 읽어요.",
+    "outcome": "passed"
+  }
+]
