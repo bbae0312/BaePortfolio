@@ -58,7 +58,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact
 If you have any questions, suggestions, or just want to say hello, feel free to reach out to me:
-- Email: [jinwoo.bae@sjsu.edu](mailto:jinwoo.bae@sjsu.edu)
+- Email: [jinwoo.bae@sjsu.edu](mailto:jinwoobae0312@gmail.com)
 - LinkedIn: [Jinwoo Bae](https://www.linkedin.com/in/jinwoo-bae-2652a1101/)
 - GitHub: [bbae0312](https://github.com/bbae0312)
 
