@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HangulCheckDemo } from "@/components/portfolio/hangulcheck-demo";
 import { Experience } from "@/components/portfolio/experience";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
@@ -69,7 +70,7 @@ export default function Home() {
         <section id="projects">
           <h2>Selected Projects</h2>
           <article>
-            <h3>HangulCheck</h3>
+            <h3><Link className="project-link" href="/projects/hangulcheck">HangulCheck <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
               A regression testing tool for Korean text normalization.
               Compares predictions by case ID to find regressions that
@@ -110,35 +111,42 @@ export default function Home() {
           </article>
 
           <article className="border-t border-[var(--portfolio-line)]">
-            <h3>BuildScope</h3>
+            <h3><Link className="project-link" href="/projects/buildscope">BuildScope <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
-              A C++ CLI prototype that uses a manually defined dependency
-              graph to identify which tests are affected by changed files.
-              Falls back to selecting all known tests for unmapped paths.
+              Dependency-aware test selection using CMake metadata,
+              Git changes and C++ graph traversal.
             </p>
             <p className="metadata">C++17 · CMake · CTest · GitHub Actions</p>
-            <p className="metadata">6 CLI tests passed · In development</p>
+            <p className="metadata">CMake integration · Dependency explanations</p>
           </article>
 
           <article className="border-t border-[var(--portfolio-line)]">
-            <h3>
-              <a
-                href="https://github.com/bbae0312/API-Logging-Monitoring-Gateway/tree/main/llm_gateway"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[var(--portfolio-accent)] hover:underline"
-              >
-                LLM Inference Gateway
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </h3>
+            <h3><Link className="project-link" href="/projects/llm-gateway">LLM Inference Gateway <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
-              A FastAPI gateway prototype for routing requests and handling
-              provider failures. Tests timeout and fallback behavior using
-              mock providers.
+              A local inference gateway with bounded concurrency,
+              provider fallback and performance measurement.
             </p>
             <p className="metadata">Python · FastAPI · unittest</p>
-            <p className="metadata">6 offline API tests passed · In development</p>
+            <p className="metadata">Ollama integration · Admission control · Benchmark client</p>
+          </article>
+        
+          <article className="border-t border-[var(--portfolio-line)]">
+            <h3>
+              <Link className="project-link" href="/projects/agent-runtime">
+                AgentRuntime
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p>
+              A durable execution runtime for AI workflows with
+              dependency scheduling, parallel execution and crash recovery.
+            </p>
+            <p className="metadata">
+              Python · SQLite · DAG · Concurrency
+            </p>
+            <p className="metadata">
+              3.00× synthetic I/O speedup · 100/100 recovery scenarios
+            </p>
           </article>
         </section>
 

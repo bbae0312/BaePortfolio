@@ -540,3 +540,129 @@ body {
     transition: none !important;
   }
 }
+
+/* Technical project pages */
+
+.technical-page {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+.technical-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.technical-header a,
+.technical-intro a {
+  color: var(--portfolio-accent);
+  font-size: 14px;
+}
+
+.technical-intro {
+  margin-bottom: 48px;
+}
+
+.technical-intro h1 {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 650;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.technical-page h3 {
+  margin-top: 20px;
+}
+
+.technical-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.technical-pipeline span {
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 720px) {
+  .technical-page {
+    padding: 28px 22px;
+  }
+
+  .technical-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Project navigation and technical evidence */
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-link:hover {
+  color: var(--portfolio-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.technical-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.technical-metrics > div {
+  padding: 20px;
+  border: 1px solid var(--portfolio-line);
+  border-radius: 8px;
+}
+
+.technical-metrics small {
+  display: block;
+  font-size: 12px;
+  color: var(--portfolio-muted);
+}
+
+.technical-metrics strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.technical-code {
+  padding: 20px;
+  background: #192821;
+  color: #dcebe0;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.8;
+  font-family: var(--font-geist-mono), monospace;
+}
+
+@media (max-width: 480px) {
+  .technical-metrics > div {
+    padding: 14px;
+  }
+
+  .technical-metrics strong {
+    font-size: 24px;
+  }
+}
