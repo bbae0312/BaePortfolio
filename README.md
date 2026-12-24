@@ -1,68 +1,47 @@
-# Jinwoo Bae's Portfolio Website
+# Jinwoo Bae — Engineering Portfolio
 
-Welcome to my personal portfolio website repository! This website showcases my skills, projects, and experience as a Full-Stack Developer. Feel free to explore the code and use it as a reference for your own portfolio or personal website.
+Personal engineering portfolio covering my work at NVIDIA as a contractor, independent systems and language-processing projects, and public open-source contributions.
 
-## Table of Contents
-- [Demo](#demo)
-- [Technologies Used](#technologies-used)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Customization](#customization)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+[Visit the portfolio](https://bbae0312.github.io/BaePortfolio/)
 
-## Demo
-You can view the live demo of my portfolio website https://bbae0312.github.io/BaePortfolio/.
+## Technical case studies
 
-## Technologies Used
-- HTML
-- CSS (including media queries for responsive design)
-- JavaScript
+| Project | Focus |
+| --- | --- |
+| [HangulCheck](https://bbae0312.github.io/BaePortfolio/projects/hangulcheck/) | Korean text normalization and case-level regression evaluation |
+| [BuildScope](https://bbae0312.github.io/BaePortfolio/projects/buildscope/) | C++ dependency analysis and CMake-aware test selection |
+| [LLM Inference Gateway](https://bbae0312.github.io/BaePortfolio/projects/llm-gateway/) | Local inference serving, bounded concurrency, and request metrics |
+| [AgentRuntime](https://bbae0312.github.io/BaePortfolio/projects/agent-runtime/) | Durable workflow execution, recovery, and parallel scheduling |
 
-## Features
-- Responsive design to ensure a great user experience on various devices.
-- Navigation through different sections using smooth scrolling.
-- Hamburger menu for navigation on smaller screens.
-- Display of my profile picture, name, and job title.
-- Buttons to download my resume and view contact information.
-- Links to my LinkedIn and GitHub profiles.
-- About Me section with a brief introduction and education details.
-- Projects section to showcase my recent work with links to GitHub repositories and live demos.
-- Contact Me section with links to my email and LinkedIn profiles.
-- Footer with navigation links.
+The interactive demonstrations illustrate recorded measurements or synthetic examples; they do not execute the underlying Python or C++ projects in the browser.
 
-## Installation
-To run this website locally, follow these steps:
-1. Clone the repository: `git clone https://github.com/bbae0312/BaePortfolio.git`
-2. Navigate to the project directory: `cd BaePortfolio`
-3. Open `index.html` in your web browser.
+## Run locally
 
-## Usage
-You can use this website as a template for your own portfolio by customizing the content and design. Simply replace the placeholder images, text, and links with your own information.
+Requires Node.js 24 (the version used by the deployment workflow) and npm.
 
-## Customization
-Feel free to customize the website to match your style and preferences:
-- Replace profile pictures with your own.
-- Modify the content in the About Me section to reflect your background and skills.
-- Showcase your own projects by updating the Projects section.
-- Add your own contact information and social media links.
-- Customize the styling in the CSS files to suit your design preferences.
+```bash
+git clone https://github.com/bbae0312/BaePortfolio.git
+cd BaePortfolio
+npm ci
+npm run dev
+```
 
-## Contributing
-If you'd like to contribute to this project or report issues, please create a pull request or open an issue on this GitHub repository. Contributions and feedback are always welcome!
+Open http://localhost:3000.
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Build and deploy
 
-## Contact
-If you have any questions, suggestions, or just want to say hello, feel free to reach out to me:
-- Email: [jinwoo.bae@sjsu.edu](mailto:jinwoobae0312@gmail.com)
-- LinkedIn: [Jinwoo Bae](https://www.linkedin.com/in/jinwoo-bae-2652a1101/)
-- GitHub: [bbae0312](https://github.com/bbae0312)
+```bash
+npm run build
+```
 
+The App Router site is built with Next.js, TypeScript, and Tailwind CSS. Production builds export static files to `out/` with the `/BaePortfolio` base path. GitHub Actions builds and deploys the site to GitHub Pages from the `main` branch.
 
+## Repository structure
 
+- `src/app/` — homepage, layout, styles, and individual project routes
+- `src/components/portfolio/` — experience, project demonstrations, and shared navigation
+- `src/data/` — recorded demonstration data
+- `public/` — static images and resume
+- `.github/workflows/deploy.yml` — deployment workflow
 
- 
+[GitHub profile](https://github.com/bbae0312) · [LinkedIn](https://www.linkedin.com/in/jinwoobae0312/)
