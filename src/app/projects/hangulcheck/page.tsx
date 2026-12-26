@@ -20,10 +20,10 @@ export default function HangulCheckPage() {
         <p className="metadata">LANGUAGE PROCESSING / TESTING</p>
         <h1>HangulCheck</h1>
         <p>
-          A regression evaluation tool for Korean text normalization.
+          A Korean text normalization and regression evaluation toolkit with a hybrid normalization pipeline.
         </p>
         <p className="metadata">
-          Python · unittest · GitHub Actions
+          Python · NeMo / WFST · unittest · GitHub Actions
         </p>
         <p>
           <a href="https://github.com/bbae0312/HangulCheck">
@@ -58,10 +58,37 @@ export default function HangulCheckPage() {
       </section>
 
       <section>
+        <h2>Hybrid v3: semantic validation</h2>
+        <div className="technical-pipeline">
+          <span>Context-aware rules</span>
+          <span>WFST</span>
+          <span>Numeric validation</span>
+          <span>Optional LLM fallback</span>
+        </div>
+        <p>
+          Extracted numeric values and units are checked against candidate readings.
+          Unsupported expressions may be marked UNKNOWN. If all candidates fail,
+          the pipeline falls back to the original input.
+        </p>
+        <h3>Recorded benchmark results</h3>
+        <p>
+          On 94 synthetic development cases, exact accuracy was 74.47% and whitespace-relaxed
+          accuracy was 100%, with 1.27 ms mean latency. On 100 additional synthetic regression
+          cases, exact accuracy was 74.00% and relaxed accuracy was 100%, with 1.24 ms mean latency.
+          Both datasets were used during development; neither is an independent holdout.
+        </p>
+        <p>
+          The test suite has 124 passing test methods. Across the two benchmark runs,
+          80 candidate validations passed and 104 were UNKNOWN; no LLM fallback was required.
+          The results do not establish general-purpose semantic correctness or real-world accuracy.
+        </p>
+      </section>
+
+      <section>
         <h2>Interactive evaluation</h2>
         <p>
-          Explore recorded synthetic test cases and compare
-          normalization outputs across revisions.
+          Explore a separate, recorded 24-case synthetic teaching example.
+          These results are not the Hybrid v3 benchmark.
         </p>
         <HangulCheckDemo />
       </section>
@@ -89,9 +116,8 @@ export default function HangulCheckPage() {
           performance.
         </p>
         <p>
-          Planned work includes semantic validation, property-based
-          testing, larger public datasets, and reproducible
-          performance benchmarks.
+          Numeric validation covers selected integer and unit expressions, not full sentence meaning.
+          Future work includes broader semantic coverage, property-based testing, and independent datasets.
         </p>
       </section>
 

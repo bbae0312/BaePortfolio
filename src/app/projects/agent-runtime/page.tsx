@@ -12,7 +12,6 @@ export default function AgentRuntimePage() {
       description="A local execution runtime for dependency-aware AI workflows with durable state and crash recovery."
       stack="Python · SQLite · DAG · Thread pools · Ollama"
       repository="https://github.com/bbae0312/AgentRuntime"
-      privateRepo
       pipeline={[
         "Workflow DAG",
         "Coordinator",
@@ -45,6 +44,10 @@ export default function AgentRuntimePage() {
         {
           title: "Benchmark methodology",
           body: "The recorded 3.00x median speedup compares sequential and four-worker execution of four independent 10 ms I/O branches over 30 runs per mode. Recovery experiments compare resumed workflows with fresh execution.",
+        },
+        {
+          title: "Scale and live-model recovery",
+          body: "Caching immutable workflow definitions reduced repeated SQLite reads and JSON decoding. In a local 5,000 independent no-op step benchmark, median runtime fell from 3,327.06 to 559.06 ms (5.95x), measured over five runs on macOS ARM64 with four workers. A separate live Qwen3 8B experiment resumed after a committed planner result, completing all four steps with one attempt each. Neither experiment establishes distributed throughput or exactly-once external effects.",
         },
         {
           title: "Limitations",

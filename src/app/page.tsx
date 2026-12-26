@@ -29,7 +29,7 @@ export default function Home() {
           <h1>Jinwoo Bae</h1>
           <h2>Software Engineer</h2>
           <p className="subtitle">
-            AI Systems & Language Processing
+            AI Infrastructure & Systems
           </p>
           <p className="location">San Francisco Bay Area</p>
 
@@ -72,11 +72,11 @@ export default function Home() {
           <article>
             <h3><Link className="project-link" href="/projects/hangulcheck">HangulCheck <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
-              A regression testing tool for Korean text normalization.
-              Compares predictions by case ID to find regressions that
-              aggregate accuracy can hide.
+              Korean text normalization and regression evaluation using
+              context-aware rules, WFST normalization and numeric semantic validation.
             </p>
-            <p className="metadata">Python · unittest · GitHub Actions</p>
+            <p className="metadata">Python · NeMo / WFST · unittest · GitHub Actions</p>
+            <p className="metadata">Hybrid v3 · 124 tests · 194 synthetic development cases</p>
 
             <div className="project-preview">
               <div className="preview-header">
@@ -114,20 +114,20 @@ export default function Home() {
             <h3><Link className="project-link" href="/projects/buildscope">BuildScope <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
               Dependency-aware test selection using CMake metadata,
-              Git changes and C++ graph traversal.
+              compiler-generated dependencies and C++ multi-source BFS.
             </p>
             <p className="metadata">C++17 · CMake · CTest · GitHub Actions</p>
-            <p className="metadata">CMake integration · Dependency explanations</p>
+            <p className="metadata">Up to 44.15× faster graph benchmark · 200-test synthetic fixture</p>
           </article>
 
           <article className="border-t border-[var(--portfolio-line)]">
             <h3><Link className="project-link" href="/projects/llm-gateway">LLM Inference Gateway <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
               A local inference gateway with bounded concurrency,
-              provider fallback and performance measurement.
+              streaming responses, provider fallback and performance measurement.
             </p>
             <p className="metadata">Python · FastAPI · unittest</p>
-            <p className="metadata">Ollama integration · Admission control · Benchmark client</p>
+            <p className="metadata">SSE · Bounded queue · TTFT · 48/48 local streaming comparisons</p>
           </article>
         
           <article className="border-t border-[var(--portfolio-line)]">
@@ -145,7 +145,7 @@ export default function Home() {
               Python · SQLite · DAG · Concurrency
             </p>
             <p className="metadata">
-              3.00× synthetic I/O speedup · 100/100 recovery scenarios
+              3.00× synthetic I/O speedup · 100/100 recovery scenarios · 5.95× faster at 5,000 no-op steps
             </p>
           </article>
         </section>
