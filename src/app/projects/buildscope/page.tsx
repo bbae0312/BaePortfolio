@@ -12,10 +12,9 @@ export default function BuildScopePage() {
       description="Dependency-aware test selection for CMake projects."
       stack="C++17 · Python · CMake File API · CTest · Git"
       repository="https://github.com/bbae0312/BuildScope"
-      privateRepo
       pipeline={[
         "Git changes",
-        "Dependency graph",
+        "Compiler & CMake dependencies",
         "C++ BFS selector",
         "CTest execution",
       ]}
@@ -26,19 +25,23 @@ export default function BuildScopePage() {
         },
         {
           title: "Dependency analysis",
-          body: "The CMake File API supplies target and source metadata. Prerequisite edges are reversed so that changed libraries can be traced to their consumers and associated tests.",
+          body: "The CMake File API supplies target and source metadata. Compiler-generated header dependencies extend coverage for Unix Makefiles with GCC-style dependency metadata. Edges are reversed to trace changed libraries to consumers and tests.",
         },
         {
           title: "Graph traversal",
-          body: "A C++ breadth-first search finds reachable tests and records an explanation path for each selection. Unmapped changes trigger full-suite selection.",
+          body: "Integer node IDs and vector adjacency lists support multi-source BFS, shortest dependency explanations, and reverse reachability checks. Unmapped changes trigger conservative full-suite selection.",
         },
         {
           title: "Testing and validation",
-          body: "Integration tests inject a pricing defect and compare failures between selected and full test runs. A synthetic benchmark exercises 200 test cases.",
+          body: "A 200-test synthetic fixture missed none of the seeded failures across four change scenarios. Pricing and shipping changes reduced test counts by 25%. Selection overhead can outweigh savings.",
+        },
+        {
+          title: "Graph benchmark",
+          body: "On synthetic graphs with 100 changed files, median graph load, traversal and output time improved from 179.83 to 9.40 ms at 10,000 modules and from 1,956.02 to 44.30 ms at 100,000 modules (44.15x). All nine scenarios produced identical selections. Five runs per scenario, C++17 -O3 on macOS ARM64; not production CI speedups.",
         },
         {
           title: "Limitations",
-          body: "The graph does not capture every compiler include or runtime dependency. Incomplete dependency declarations can cause missed tests. Full-suite validation remains necessary.",
+          body: "Compiler metadata collection currently supports Unix Makefiles and GCC-style dependency metadata. Missing or unsupported metadata triggers full-suite selection. Runtime dependencies and stale metadata remain limitations; full-suite validation is necessary.",
         },
       ]}
       commands={`cmake -S . -B build

@@ -8,10 +8,10 @@ Personal engineering portfolio covering my work at NVIDIA as a contractor, indep
 
 | Project | Focus |
 | --- | --- |
-| [HangulCheck](https://bbae0312.github.io/BaePortfolio/projects/hangulcheck/) · [Code](https://github.com/bbae0312/HangulCheck) | Korean text normalization and case-level regression evaluation |
-| [BuildScope](https://bbae0312.github.io/BaePortfolio/projects/buildscope/) · [Code](https://github.com/bbae0312/BuildScope) | C++ dependency analysis and CMake-aware test selection |
-| [LLM Inference Gateway](https://bbae0312.github.io/BaePortfolio/projects/llm-gateway/) · [Code](https://github.com/bbae0312/LLM-Inference-Gateway) | Local inference serving, bounded concurrency, and request metrics |
-| [AgentRuntime](https://bbae0312.github.io/BaePortfolio/projects/agent-runtime/) · [Code](https://github.com/bbae0312/AgentRuntime) | Durable workflow execution, recovery, and parallel scheduling |
+| [HangulCheck](https://bbae0312.github.io/BaePortfolio/projects/hangulcheck/) · [Code](https://github.com/bbae0312/HangulCheck) | Hybrid Korean normalization, numeric semantic validation and regression evaluation |
+| [BuildScope](https://bbae0312.github.io/BaePortfolio/projects/buildscope/) · [Code](https://github.com/bbae0312/BuildScope) | Compiler dependency analysis, multi-source C++ BFS and CTest selection |
+| [LLM Inference Gateway](https://bbae0312.github.io/BaePortfolio/projects/llm-gateway/) · [Code](https://github.com/bbae0312/LLM-Inference-Gateway) | Local inference serving, SSE streaming, bounded concurrency and TTFT metrics |
+| [AgentRuntime](https://bbae0312.github.io/BaePortfolio/projects/agent-runtime/) · [Code](https://github.com/bbae0312/AgentRuntime) | Durable DAG execution, parallel scheduling, retries and crash recovery |
 
 The interactive demonstrations illustrate recorded measurements or synthetic examples; they do not execute the underlying Python or C++ projects in the browser.
 
