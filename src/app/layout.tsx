@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Jinwoo Bae",
   description:
-    "Software engineer interested in AI systems and language processing.",
+    "AI infrastructure and systems software engineer building inference gateways, durable workflows and developer tools.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectEvidence, type ProjectKey } from "./project-evidence";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 
 type ProjectSection = {
@@ -7,6 +8,7 @@ type ProjectSection = {
 };
 
 type ProjectPageProps = {
+  project: ProjectKey;
   title: string;
   category: string;
   description: string;
@@ -20,6 +22,7 @@ type ProjectPageProps = {
 };
 
 export function ProjectPage({
+  project,
   title,
   category,
   description,
@@ -48,6 +51,7 @@ export function ProjectPage({
             {privateRepo ? "Repository (private)" : "Source code ↗"}
           </a>
         </p>
+        <ProjectEvidence project={project} detailed />
       </div>
 
       <section>
@@ -71,7 +75,7 @@ export function ProjectPage({
             ))}
           </div>
           <p className="metadata">
-            Recorded synthetic experiments. Not production benchmarks.
+            Earlier local experiments on synthetic workloads.
           </p>
         </section>
       )}

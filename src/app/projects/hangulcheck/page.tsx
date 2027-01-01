@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProjectEvidence } from "@/components/portfolio/project-evidence";
 import type { Metadata } from "next";
 import { HangulCheckDemo } from "@/components/portfolio/hangulcheck-demo";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
@@ -30,7 +31,29 @@ export default function HangulCheckPage() {
             Source code ↗
           </a>
         </p>
+        <ProjectEvidence project="hangul" detailed />
       </div>
+
+      <section>
+        <h2>One scoring pass</h2>
+        <p>
+          The evaluator scores each baseline and candidate prediction once.
+          It sums edits and reference characters across categories before
+          dividing. This keeps a short category from carrying the same
+          weight as a much longer one.
+        </p>
+        <p>
+          On 194 synthetic rows, calls to the character error function fell
+          from 776 to 388. Comparing the complete evaluation output before
+          and after the change produced identical results. This count measures
+          work inside the evaluator.
+        </p>
+        <p>
+          The edit distance calculation skips common prefixes and suffixes.
+          Two rows along the shorter string bound working memory. Tests compare
+          3,969 short string pairs against a full distance matrix.
+        </p>
+      </section>
 
       <section>
         <h2>Overview</h2>
@@ -58,7 +81,7 @@ export default function HangulCheckPage() {
       </section>
 
       <section>
-        <h2>Hybrid v3: semantic validation</h2>
+        <h2>Hybrid v3 semantic validation</h2>
         <div className="technical-pipeline">
           <span>Context-aware rules</span>
           <span>WFST</span>
@@ -67,6 +90,9 @@ export default function HangulCheckPage() {
         </div>
         <p>
           Extracted numeric values and units are checked against candidate readings.
+          For example, reading 35,000원 as 삼천오백 원 changes the amount
+          and triggers fallback. The validator also handles Korean scale
+          markers in amounts such as 85만원.
           Unsupported expressions may be marked UNKNOWN. If all candidates fail,
           the pipeline falls back to the original input.
         </p>
@@ -75,12 +101,11 @@ export default function HangulCheckPage() {
           On 94 synthetic development cases, exact accuracy was 74.47% and whitespace-relaxed
           accuracy was 100%, with 1.27 ms mean latency. On 100 additional synthetic regression
           cases, exact accuracy was 74.00% and relaxed accuracy was 100%, with 1.24 ms mean latency.
-          Both datasets were used during development; neither is an independent holdout.
+          Both datasets were used during development. An independent holdout is still needed.
         </p>
         <p>
-          The test suite has 124 passing test methods. Across the two benchmark runs,
-          80 candidate validations passed and 104 were UNKNOWN; no LLM fallback was required.
-          The results do not establish general-purpose semantic correctness or real-world accuracy.
+          The current suite passed 133 tests. The earlier accuracy figures
+          describe the two synthetic datasets above.
         </p>
       </section>
 
@@ -88,7 +113,7 @@ export default function HangulCheckPage() {
         <h2>Interactive evaluation</h2>
         <p>
           Explore a separate, recorded 24-case synthetic teaching example.
-          These results are not the Hybrid v3 benchmark.
+          This example compares the original rules with a revision.
         </p>
         <HangulCheckDemo />
       </section>
@@ -119,6 +144,15 @@ export default function HangulCheckPage() {
           Numeric validation covers selected integer and unit expressions, not full sentence meaning.
           Future work includes broader semantic coverage, property-based testing, and independent datasets.
         </p>
+      </section>
+
+      <section>
+        <h2>Reproduce</h2>
+        <pre className="technical-code">
+          <code>{`python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -p test_scoring_work.py -v
+python3 -m unittest discover -s tests -p test_grouped_numbers.py -v`}</code>
+        </pre>
       </section>
 
       <footer>
