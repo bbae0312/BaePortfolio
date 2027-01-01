@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HangulCheckDemo } from "@/components/portfolio/hangulcheck-demo";
-import { Experience } from "@/components/portfolio/experience";
+import { ProjectEvidence } from "@/components/portfolio/project-evidence";
+import { OpenSource } from "@/components/portfolio/open-source";
 import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 
 import Image from "next/image";
@@ -51,32 +52,61 @@ export default function Home() {
       </aside>
 
       <div className="content">
-        
         <section id="about">
           <h2>About</h2>
           <p>
-            I work at NVIDIA as a contractor, developing Korean
-            text normalization grammars for NeMo and building
-            tools for data validation and reporting.
+            I build systems for serving models, recovering interrupted workflows
+            and testing software changes. In my local inference gateway, I
+            measure how long a request waits before the first token arrives.
           </p>
           <p>
-            Outside of work, I build software projects to explore
-            language processing, AI systems, and reliable engineering.
+            I also contribute Korean text normalization and inverse text
+            normalization grammars to NVIDIA NeMo.
           </p>
         </section>
-
-        <Experience />
 
         <section id="projects">
           <h2>Selected Projects</h2>
           <article>
+            <h3>
+              <Link className="project-link" href="/projects/llm-gateway">
+                LLM Inference Gateway <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </h3>
+            <p>
+              A single deadline covers queueing, provider fallback and stream reads.
+              Fixed-size histograms separate queue wait, time to first token and
+              total latency without storing individual requests.
+            </p>
+            <p className="metadata">Python · FastAPI · asyncio · Ollama · Server-sent events</p>
+            <ProjectEvidence project="gateway" />
+            <div className="project-preview">
+              <div className="preview-header">
+                <span>Median time to first token</span>
+                <span>Qwen3 8B · 1 client</span>
+              </div>
+              <div className="preview-grid">
+                <div><small>Direct to Ollama</small><strong>55.00 ms</strong></div>
+                <div><small>Via gateway</small><strong>66.04 ms</strong></div>
+              </div>
+              <div className="preview-footer">
+                Earlier local run · 8 requests per path ·{" "}
+                <a className="underline underline-offset-4" href="https://github.com/bbae0312/LLM-Inference-Gateway/blob/main/llm_gateway/benchmarks/results/qwen3-8b-stream-v2-mac.json">
+                  View recorded data ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article className="border-t border-[var(--portfolio-line)]">
             <h3><Link className="project-link" href="/projects/hangulcheck">HangulCheck <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
-              Korean text normalization and regression evaluation using
-              context-aware rules, WFST normalization and numeric semantic validation.
+              Checks Korean number readings and flags regressions by case.
+              Combining category totals cut scoring calls from 776 to 388
+              across 194 synthetic cases with identical evaluation results.
             </p>
             <p className="metadata">Python · NeMo / WFST · unittest · GitHub Actions</p>
-            <p className="metadata">Hybrid v3 · 124 tests · 194 synthetic development cases</p>
+            <ProjectEvidence project="hangul" />
 
             <div className="project-preview">
               <div className="preview-header">
@@ -113,23 +143,14 @@ export default function Home() {
           <article className="border-t border-[var(--portfolio-line)]">
             <h3><Link className="project-link" href="/projects/buildscope">BuildScope <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
             <p>
-              Dependency-aware test selection using CMake metadata,
-              compiler-generated dependencies and C++ multi-source BFS.
+              Traces a source change to affected CTest tests. The CI planner
+              keeps prerequisites together and assigns the longest estimated
+              group to the least loaded worker first.
             </p>
             <p className="metadata">C++17 · CMake · CTest · GitHub Actions</p>
-            <p className="metadata">Up to 44.15× faster graph benchmark · 200-test synthetic fixture</p>
+            <ProjectEvidence project="build" />
           </article>
 
-          <article className="border-t border-[var(--portfolio-line)]">
-            <h3><Link className="project-link" href="/projects/llm-gateway">LLM Inference Gateway <ArrowUpRight size={15} aria-hidden="true" /></Link></h3>
-            <p>
-              A local inference gateway with bounded concurrency,
-              streaming responses, provider fallback and performance measurement.
-            </p>
-            <p className="metadata">Python · FastAPI · unittest</p>
-            <p className="metadata">SSE · Bounded queue · TTFT · 48/48 local streaming comparisons</p>
-          </article>
-        
           <article className="border-t border-[var(--portfolio-line)]">
             <h3>
               <Link className="project-link" href="/projects/agent-runtime">
@@ -138,17 +159,18 @@ export default function Home() {
               </Link>
             </h3>
             <p>
-              A durable execution runtime for AI workflows with
-              dependency scheduling, parallel execution and crash recovery.
+              Runs parallel workflow steps and traces the critical path.
+              After a failure, the coordinator can randomize the retry delay
+              and save the scheduled time so a restart preserves it.
             </p>
             <p className="metadata">
               Python · SQLite · DAG · Concurrency
             </p>
-            <p className="metadata">
-              3.00× synthetic I/O speedup · 100/100 recovery scenarios · 5.95× faster at 5,000 no-op steps
-            </p>
+            <ProjectEvidence project="runtime" />
           </article>
         </section>
+
+        <OpenSource />
 
         <section id="education">
           <h2>Education & Awards</h2>

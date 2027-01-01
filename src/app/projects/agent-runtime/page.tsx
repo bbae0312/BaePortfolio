@@ -7,6 +7,7 @@ export const metadata = {
 export default function AgentRuntimePage() {
   return (
     <ProjectPage
+      project="runtime"
       title="AgentRuntime"
       category="AI SYSTEMS / DURABLE EXECUTION"
       description="A local execution runtime for dependency-aware AI workflows with durable state and crash recovery."
@@ -25,6 +26,18 @@ export default function AgentRuntimePage() {
         { label: "Committed steps repeated", value: "0" },
       ]}
       sections={[
+        {
+          title: "Resuming a randomized retry",
+          body: "When a shared provider fails, parallel steps can retry at the same instant. With full jitter enabled, the coordinator samples a delay between zero and the capped exponential backoff. It stores the next retry time in SQLite. A restart reuses that time and the remaining attempt budget. Existing workflows keep deterministic delays by default.",
+        },
+        {
+          title: "Checking recovery",
+          body: "A controlled clock interrupts the scheduler after it records a retry. On restart the test verifies a single random draw and a wait of exactly the remaining 1/32 second. The full suite passed 52 tests. In a separate five-run recovery check, all outputs matched the reference and zero committed steps repeated.",
+        },
+        {
+          title: "Finding the critical path",
+          body: "The profiler pairs attempt events and follows the longest dependency chain. For a 2 ms plan, parallel tools taking 5 and 8 ms, and a 3 ms join, the chain takes 13 ms out of 18 ms of work. Time between attempts is excluded, so backoff can extend elapsed time.",
+        },
         {
           title: "Problem",
           body: "Long-running AI workflows may fail after completing expensive model or tool calls. Restarting from the beginning wastes completed work and can repeat external effects.",
@@ -56,6 +69,9 @@ export default function AgentRuntimePage() {
       ]}
       commands={`python3 -m unittest discover -s tests -v
 python3 -m agent_runtime dag-demo --run-id first --workers 4
+python3 -m agent_runtime profile --run-id first
+python3 benchmarks/recovery_benchmark.py --runs 5 --steps 5
+# Earlier benchmark setup
 python3 benchmarks/dag_benchmark.py --runs 30 --branches 4 --workers 4 --delay-ms 10
 python3 benchmarks/recovery_benchmark.py --runs 100 --steps 8 --workers 4 --seed 2027`}
     />
